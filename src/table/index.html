@@ -1,0 +1,514 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DouZero · 实景牌桌</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f2b;background:#f3f5f2;font:15px/1.6 "Microsoft YaHei",sans-serif}header,.row,.actions,nav,.seat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#103e36;color:white;padding:15px 4%;gap:16px}header b{font:700 23px Georgia;letter-spacing:.3px}header span{color:#d8e6e1}header button{background:#205148;color:white;border:1px solid #47736a;font-size:13px;padding:7px 13px}.sp{flex:1}main{max-width:1450px;margin:auto;padding:0 3% 30px}nav{padding:21px 0;gap:0;justify-content:center}nav i{height:1px;width:7%;background:#c9d6d1;margin:0 20px}nav span{color:#687975;font-size:14px}nav strong{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:8px;background:#dfe7e2;border-radius:50%}nav .active{color:#046552;font-weight:bold}.active strong{background:#007962;color:white}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}article{background:white;border:1px solid #dfe5df;border-radius:17px;padding:21px;box-shadow:0 3px 9px #0f292505}h2,h3,p{margin:0}h2{font-size:23px;line-height:1.4}h3{font-size:16px}.sub,small{font-size:13px;color:#60746e}.sub{margin:6px 0 14px}button,select{font:inherit;font-weight:600;cursor:pointer;background:white;color:#1a493e;border:1px solid #cddbd6;border-radius:9px;padding:9px 15px}button:hover{filter:brightness(.95)}button:disabled{opacity:.42;cursor:default}.primary{background:#007660;border-color:#007660;color:white}.gold{background:#f9e8bb;color:#734609;border-color:#e7d29d}.actions{margin-top:14px}.actions button{flex:1;white-space:nowrap}button.slim{font-size:13px;padding:5px 11px}.row{margin-bottom:10px}.chip{font-size:12px;padding:3px 10px;border-radius:15px;color:#006750;background:#dcf4ea}.screen{position:relative;background:#17302a;border-radius:11px;aspect-ratio:16/9;overflow:hidden;touch-action:none;cursor:crosshair;user-select:none}.screen img{width:100%;height:100%;pointer-events:none;object-fit:contain;display:block}.screen #rect{position:absolute;border:2px dashed #e2fff4;background:#75e8c52b;pointer-events:none}.screen #error{position:absolute;inset:40% 4% auto;color:white;text-align:center}.hint{margin-top:11px;color:#5a6e68;font-size:13px}.panel{padding:15px;background:#f3f6f4;border-radius:12px;margin:12px 0}.suggest{background:#fff5da;border:1px solid #efdeb1;border-radius:12px;padding:14px;margin:12px 0}.cards{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.card{display:inline-flex;justify-content:center;align-items:center;font:bold 20px/1.2 Georgia,'Microsoft YaHei';background:#fff;color:#152f2b;padding:4px;min-width:40px;height:51px;border-radius:6px;border:1px solid #cdd8d3;box-shadow:0 2px 2px #152f2b09}.small .card{min-width:29px;height:37px;font-size:16px}.red{color:#bf3241}.joker{font-size:14px;min-width:43px}.empty{padding:22px 0;text-align:center;width:100%;color:#74847e;font-size:14px}.warning{color:#914915;background:#fff2df;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}.warning:empty{display:none}.split{border-top:1px solid #e6ebe7;margin:15px 0}.seat{justify-content:space-between;font-size:14px;padding:7px 0}.seat b{color:#007660}dialog{border:none;border-radius:16px;padding:22px;width:min(760px,96vw)}dialog::backdrop{background:#102e2977}#deck{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;margin:12px 0}#deck .card{min-width:0;font-size:18px}#deck .joker{grid-column:span 2;font-size:15px}.picked{background:#d5f6e8;border:2px solid #007660}.hist{max-height:210px;overflow:auto}.hist p{font-size:14px;padding:6px 2px;border-top:1px solid #e7ece8}.hist b{display:inline-block;width:90px}#bottomPanel{margin-top:16px}#review{max-width:100%;max-height:250px;cursor:zoom-in;display:block;margin:10px auto;border-radius:8px}#review:not([src]){display:none}.busy{pointer-events:none;opacity:.72}#status{font-size:14px;color:#007660;margin-top:8px}#status:empty{display:none}
+@media(max-width:950px){.grid{grid-template-columns:1fr}nav i{margin:0 6px;width:3%}nav span{font-size:12px}nav strong{width:20px;height:20px;margin-right:4px}article{padding:14px}#deck{grid-template-columns:repeat(7,1fr)}header span{display:none}}
+#clock{font-variant-numeric:tabular-nums;letter-spacing:1px;font-size:15px}.mainActions button{font-size:20px;min-height:56px}.bids button{padding:14px 8px}#status{font-size:13px}.panel{margin:10px 0}.suggest{padding:10px 14px}.empty{padding:8px 0}.actions{margin-top:10px}.seat{padding:5px 0}#review{max-height:160px}.grid>article{position:sticky;top:10px}#rect{pointer-events:none}.grid>section{min-width:0}nav{padding:13px 0}header{padding:9px 3%}@media(max-width:950px){.grid>article{position:static}.grid>section{display:contents}#bottomPanel{order:3}#feed{order:0}.grid>article{order:1}}header details{position:relative}header summary{cursor:pointer}header details>div{position:absolute;top:36px;right:0;z-index:5;background:#123f37;padding:15px;width:255px;border-radius:12px;box-shadow:0 10px 24px #132f2b38}header label{display:flex;align-items:center;justify-content:space-between;margin:8px 0}header input{accent-color:#e6c46a}#audioInfo{font-size:12px;color:#c5e0d9;margin-top:8px}@media(max-width:650px){header details>div{right:auto;left:0}}#result .cards{min-height:51px}#suitDialog{width:min(474px,94vw);color:#172f2b}#suitRanks{margin-top:8px}#suitDialog .primary{flex:1.55}#replaceCards .card{padding:5px;margin:2px}#replaceCards{margin-bottom:10px}#suitDialog{max-height:92vh;overflow:auto}
+#scoreboard{margin:0 0 16px;padding:12px 15px 14px;border:1px solid #d5e8df;border-radius:13px;background:linear-gradient(105deg,#e9f6f0,#f6faf8);color:#144a3e;font-variant-numeric:tabular-nums}
+#scoreboard .scoreHeading{display:flex;align-items:center;gap:7px;line-height:1.3}
+#scoreboard .scoreHeading strong{font-size:15px}
+#scoreboard .scoreHeading small{color:#54746b;font-size:12px}
+#scoreboard button{border:0;background:transparent;color:#48675f;font-size:13px;padding:4px 6px}
+#scoreboard #openRounds{margin-left:auto;color:#006c58}
+#scoreboard button:enabled:hover{background:#fff;color:#a04034}
+#scoreboard table,#roundBook table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+#scoreboard table{margin-top:5px;font-size:14px;line-height:1.45}
+#scoreboard th,#scoreboard td{padding:2px 4px}
+#scoreboard thead th,#roundBook thead th{font-weight:500;font-size:12px;color:#54746b}
+#scoreboard tr>:first-child{text-align:left}
+#scoreboard tr>:last-child{text-align:right}
+#scoreboard tbody tr{border-top:1px solid #d9eae2}
+#scoreboard tbody td:nth-child(2){font-size:16px;font-weight:700;color:#00765c}
+#scoreboard tbody td.negative,.roundPoints.negative{color:#af423a}
+.settlement{display:grid;grid-template-columns:repeat(3,1fr);margin-top:9px;text-align:center}
+.settlement>div+div{border-left:1px solid #d3e2db}
+.settlement b,.settlement small,#roundBook small{display:block}
+.roundPoints{color:#00765c;font-weight:700}
+.settlement .roundPoints{font-size:21px}
+#roundBook{color:#173e35;max-height:88vh}
+#roundBook .scrollBook{overflow:auto;max-height:60vh;margin:12px 0}
+#roundBook td,#roundBook th{border-bottom:1px solid #e4ede8;padding:8px 6px;white-space:nowrap}
+#roundBook thead th{position:sticky;top:0;background:#eff7f3}
+#roundBook td:first-child{text-align:left}
+#roundBook .row{justify-content:space-between}
+#roundBook .roundPoints{display:block}
+@media(max-width:480px){#scoreboard{padding:9px 8px}#scoreboard .scoreHeading{gap:3px}#scoreboard button{padding:4px 2px}#roundBook{padding:12px}.settlement small{font-size:12px}}
+</style>
+<header><b>♠ &nbsp;DouZero</b><span>实景牌桌</span><strong id="clock">00:00 / 05:00</strong><div class="sp"></div><button id="voiceToggle" onclick="sound.toggle('voice')">报牌</button><button id="musicToggle" onclick="sound.toggle('music')">音乐</button><details><summary>音量</summary><div><label>报牌<input id="speakLevel" type="range" min="0" max="100" oninput="sound.update('speech',+this.value)"></label><label>音乐<input id="level" type="range" min="0" max="100" oninput="sound.update('volume',+this.value)"></label><button onclick="sound.test()">试听报牌</button><p id="audioInfo">点击页面后启用声音</p></div></details><a style="color:white;font-size:13px" target="_blank" rel="noreferrer" href="https://github.com/Hollowknight0701/DouZero-Table">源代码</a><button onclick="back()">撤回上一步</button><button onclick="resetGame()">新牌局</button><button onclick="stopApp()">关闭服务</button></header>
+<main><nav id="steps"></nav>
+<div class="grid"><section><article id="feed">
+<div class="row"><h3>桌面画面</h3><span class="chip" id="live">连接中</span><div class="sp"></div><button class="slim" onclick="full()">全画面</button><button class="slim" onclick="restore()">恢复自动定位</button></div>
+<div class="screen" id="screen"><img id="photo" draggable="false"><div id="rect" hidden></div><div id="error">正在连接 C270…</div></div>
+<div class="hint" id="hint"></div><div id="seats"></div>
+</article><article id="bottomPanel" hidden></article></section>
+<article>
+<aside id="scoreboard" aria-label="三家战绩">
+ <div class="scoreHeading">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0V3ZM6 5H2v1c0 3 2 5 4.5 5M18 5h4v1c0 3-2 5-4.5 5M12 15v4M8 21h8M9 21l1-2h4l1 2"/></svg>
+  <strong>三家战绩</strong><small id="games">共 0 局</small>
+  <button id="openRounds" type="button" onclick="openRounds(1)">对局记录</button>
+  <button id="clearStats" type="button" onclick="clearStats()" aria-label="清零三家累计积分和胜负场次" disabled>清零</button>
+ </div>
+ <table aria-label="三家累计战绩">
+  <thead><tr><th>座位</th><th>累计积分</th><th>胜场</th><th>负场</th><th>胜率</th></tr></thead>
+  <tbody aria-live="polite">
+   <tr><th scope="row">我方</th><td id="points">0</td><td id="wins">0</td><td id="losses">0</td><td id="winRate">—</td></tr>
+   <tr><th scope="row">上家</th><td id="upperpoints">0</td><td id="upperwins">0</td><td id="upperlosses">0</td><td id="upperwinRate">—</td></tr>
+   <tr><th scope="row">下家</th><td id="lowerpoints">0</td><td id="lowerwins">0</td><td id="lowerlosses">0</td><td id="lowerwinRate">—</td></tr>
+  </tbody>
+ </table>
+ <small id="partialStats" hidden>上、下家只统计有身份记录的对局。</small>
+</aside>
+<div id="stepBody"></div><div id="result"></div><div id="controls"></div><div class="warning" id="warn"></div><div id="status" role="status"></div><img id="review" title="点击放大" onclick="zoomPhoto()"><dialog id="zoom" style="width:95vw" onclick="this.close()"><img style="width:100%" id="bigPhoto"><div id="zoomCards" class="cards"></div><small>点击关闭</small></dialog></article></div></main>
+<dialog id="edit"><div class="row"><h3>核对牌面</h3><span id="num"></span><div class="sp"></div><button class="slim" onclick="temp=[];deck()">清空</button></div><small>点击选中或移除一张牌。绿色边框表示已选。</small><div id="deck"></div><div class="actions"><button onclick="$('edit').close()">取消</button><button class="primary" onclick="finishEdit()">保留修改</button></div></dialog>
+<dialog id="roundBook" aria-labelledby="bookTitle">
+ <div class="row"><h3 id="bookTitle">对局记录</h3><button class="slim" onclick="$('roundBook').close()">关闭</button></div>
+ <small id="bookStatus" role="status"></small>
+ <div class="scrollBook" id="bookScroll">
+  <table><thead><tr><th>局号 / 时间</th><th>我方</th><th>上家</th><th>下家</th><th>结算</th></tr></thead><tbody id="bookRows"></tbody></table>
+ </div>
+ <div class="row"><button id="bookPrev" class="slim" onclick="openRounds(bookPage-1)">上一页</button><small id="bookPage"></small><button id="bookNext" class="slim" onclick="openRounds(bookPage+1)">下一页</button></div>
+</dialog>
+<dialog id="suitDialog" aria-labelledby="suitTitle">
+ <h2 id="suitTitle">按点数出这手牌？</h2>
+ <p class="sub" id="suitReason"></p>
+ <div class="panel"><h3 id="suitCount"></h3><div id="suitRanks"></div></div>
+ <div id="replaceCards"></div>
+ <p id="conflictNote"></p>
+ <div class="actions"><button autofocus onclick="dismissSuit()">返回核对</button><button id="acceptConflict" class="primary" onclick="acceptSuit()">忽略花色，仍出牌</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id)
+const roles={landlord:'地主',landlord_down:'地主下家',landlord_up:'地主上家'},spots=['我方','下家','上家']
+const suits={S:'♠',H:'♥',C:'♣',D:'♦'},ranks='3 4 5 6 7 8 9 10 J Q K A 2'.split(' '),faces=Object.keys(suits).flatMap(s=>ranks.map(r=>r+s)).concat(['小王','大王'])
+const keys={left:'左家',right:'右家',self:'我方',hand:'手牌',bottom:'底牌'}
+const texts={hand:'初始手牌',bottom:'地主底牌',bid:'叫分',play:'出牌',role:'选择身份'}
+let s,cards=[],temp=[],zoomList=[],pending=false,stopped=false,online=false,drag=null,manual=false,receipt='',epoch=0,loopId=0,press=null,lastClick=0,lastOp=''
+// Manual overrides apply to this turn only. Never reuse stale screen coordinates.
+let override=null,mode=''
+const face=x=>x.endsWith('王')?x:x.slice(0,-1)+suits[x.at(-1)]
+function card(x,raw=false){let j=x.endsWith('王');return '<span class="card '+(j?'joker ':'')+((!raw&&'HD'.includes(x.at(-1)))||x=='大王'?'red':'')+'">'+(raw?x:face(x))+'</span>'}
+function line(a,raw=false){return '<div class="cards small">'+(a.length?a.map(x=>card(x,raw)).join(''):'不出')+'</div>'}
+function btn(label,fn,cls='',off=false){return '<button class="'+cls+'" '+(off?'disabled':'')+' onclick="'+fn+'">'+label+'</button>'}
+let submitError=false,suitRetry=null
+function warn(t='',sticky=false){submitError=sticky;$('warn').textContent=t}
+function key(){if(!s||s.stage!='play')return s?.stage||'hand';let who=s.places[s.turn];return who=='我方'?'self':(who=='上家')==(s.upper=='left')?'left':'right'}
+function drawBox(b){
+ const el=$('rect')
+ el.hidden=!drag||!b
+ if(el.hidden)return
+ let [x,y,a,z]=b
+ Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*(a-x)+'%',height:100*(z-y)+'%'})
+}
+function full(){saveBox([0,0,1,1])}
+function restore(){saveBox(null)}
+function saveBox(b){
+ if(!readable()||pending)return
+ override=b;mode='';drawBox();hint();resume()
+}
+function point(e){let r=$('screen').getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(v=>Math.max(0,Math.min(1,v)))}
+function area(e){let [x,y]=point(e);return [Math.min(drag[0],x),Math.min(drag[1],y),Math.max(x,drag[0]),Math.max(y,drag[1])]}
+function readable(){return s&&['hand','bottom','play'].includes(s.stage)&&!s.winner}
+$('screen').onpointerdown=e=>{if(pending||!readable())return;drag=point(e);$('screen').setPointerCapture(e.pointerId)}
+$('screen').onpointermove=e=>{if(drag)drawBox(area(e))}
+$('screen').onpointerup=e=>{if(!drag)return;let b=area(e);drag=null;if(b[2]-b[0]>.06&&b[3]-b[1]>.10){saveBox(b)}else drawBox()}
+$('screen').onpointercancel=()=>{drag=null;drawBox()}
+function preview(){if(stopped)return;if(document.hidden||s?.stage=='bid'||s?.winner){setTimeout(preview,500);return}$('photo').src='/preview?t='+Date.now()}
+$('photo').onload=()=>{online=true;$('live').textContent='●  实时';$('error').textContent='';setTimeout(preview,95)}
+$('photo').onerror=()=>{online=false;$('live').textContent='等待连接';$('error').textContent='请检查摄像头 或关闭占用相机的窗口';if(readable()&&!manual&&!press&&!pending&&!suitRetry)invalidate('等待连接');setTimeout(preview,1100)}
+function hint(){
+ let text=''
+ if(readable()){
+   if(override)text=override[2]-override[0]>=.999&&override[3]-override[1]>=.999?'本次扫描全画面，请移走无关牌':'本次使用手动选区'
+   else if(s.stage=='play')text=mode=='mat'?'已定位桌布，白线上下各多扫约一行区名的高度':mode=='missing'?'未定位，已暂停自动读牌':'正在定位桌布'
+   else if(s.stage=='bottom')text=mode=='bottom'?'已定位地主底牌区':mode=='full'?'全画面识别，请只放 3 张底牌':'正在识别底牌'
+   else text='全画面实时识别，可分批确认'
+   text=keys[key()]+(s.stage=='play'?'出牌区':'')+' · '+text+'。拖动可临时选区。'
+ }
+ $('hint').textContent=text
+}
+function tick(){
+ if(!s||stopped)return
+ if(!s.started&&s.winner){$('clock').textContent='历史对局';return}
+ let sec=s.started?Math.max(0,Math.floor((s.ended||Date.now()/1000)-s.started)):0
+ $('clock').textContent=[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':')+' / 05:00'
+ $('clock').style.color=sec>300?'#ffd18e':'white'
+}
+setInterval(tick,500)
+function bidText(n){return n?n+' 分':'不叫'}
+function bidPanel(){
+ let first=s.first,me=(first+s.bids.length)%3
+ let leader=s.bids.reduce((a,b)=>a.points>b.points?a:b,{points:0})
+ $('stepBody').innerHTML='<h2>轮到'+spots[me]+'叫分</h2><p class="sub">每人一次，只能加叫或不叫。3 分直接定地主，三家不叫则重发。</p>'+
+ (s.bids.length?'':'<div class="row"><label>首叫 <select id="starter" onchange="s.first=+this.value;bidPanel()">'+spots.map((n,i)=>'<option value="'+i+'" '+(i==first?'selected':'')+'>'+n+'</option>').join('')+'</select></label><small>已随机，可改</small></div><div class="row">我方上家在<select id="upper" onchange="s.upper=this.value"><option value="left" '+(s.upper=='left'?'selected':'')+'>画面左侧</option><option value="right" '+(s.upper=='right'?'selected':'')+'>画面右侧</option></select></div>')+
+ '<div class="panel">'+[0,1,2].map((k)=>{let p=(first+k)%3;return '<div class="seat"><b>'+spots[p]+'</b>'+(s.bids[k]?bidText(s.bids[k].points):p==me?'正在叫分':'等待')+'</div>'}).join('')+'</div>'+
+ (me==0?'<div class="suggest"><b>我方建议　'+bidText(s.hint)+'</b><br><small>按 17 张手牌中的大小王、2、A 和炸弹估算，未使用底牌。</small></div>':'<p class="sub">请录入'+spots[me]+'实际叫分。</p>')+
+ '<div class="actions bids">'+[0,1,2,3].map(n=>btn(bidText(n),'bid('+n+')',n&&n>s.base?'primary':'',n>0&&n<=s.base)).join('')+'</div>'
+}
+function bid(n){send('bid',{points:n,first:s.first,upper:s.upper})}
+const scoreSeats=[['me','我方'],['upper','上家'],['lower','下家']]
+function signed(n){return (n>0?'+':'')+n}
+function scoreText(n){
+ return '<b class="roundPoints'+(n<0?' negative':'')+'">'+signed(n)+' 分</b>'
+}
+function settlement(sc){
+ if(!sc.deltas)return '<h2>我方 '+signed(sc.delta)+' 分</h2>'
+ return '<div class="settlement">'+scoreSeats.map(([seat,name])=>{
+   const role=Object.keys(s.places).find(k=>s.places[k]===name)
+   return '<div><b>'+name+'</b><small>'+roles[role]+'</small>'+scoreText(sc.deltas[seat])+'</div>'
+ }).join('')+'</div>'
+}
+function renderSeat(prefix,{points=0,wins=0,losses=0}={}){
+ const total=wins+losses
+ $(prefix+'points').textContent=signed(points)
+ $(prefix+'points').className=points<0?'negative':''
+ $(prefix+'wins').textContent=String(wins)
+ $(prefix+'losses').textContent=String(losses)
+ $(prefix+'winRate').textContent=total?Number((100*wins/total).toFixed(1))+'%':'—'
+ return total
+}
+function renderStats(){
+ const total=renderSeat('',s.stats)
+ const upper=renderSeat('upper',s.opponents?.upper)
+ const lower=renderSeat('lower',s.opponents?.lower)
+ $('partialStats').hidden=upper===total&&lower===total
+ $('games').textContent='共 '+total+' 局'
+ $('clearStats').disabled=!total
+}
+let bookPage=1,bookRequest=0
+function roundRow(r){
+ const date=new Date(r.ended*1000)
+ const time=date.toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+ const seats=scoreSeats.map(([key])=>'<td>'+roles[r[key+'_role']]+scoreText(r[key+'_points'])+'</td>').join('')
+ const win=r.winner==='landlord'?'地主胜':'农民胜'
+ const spring=r.spring?(r.winner==='landlord'?' · 春天':' · 反春'):''
+ return '<tr><td><b>第 '+r.number+' 局</b><small>'+time+'</small><small>第 '+r.series+' 组</small></td>'+seats+
+   '<td>'+win+spring+'<small>底分 '+r.base+' · 炸弹 / 火箭 '+r.bombs+' 次</small></td></tr>'
+}
+async function openRounds(page){
+ if(!s||pending||stopped)return
+ const id=++bookRequest
+ if(!$('roundBook').open)$('roundBook').showModal()
+ $('bookStatus').textContent='正在读取本地记录…'
+ $('bookPrev').disabled=$('bookNext').disabled=true
+ $('bookRows').innerHTML='';$('bookPage').textContent=''
+ try{
+   const data=await request({op:'rounds',page})
+   if(id!==bookRequest)return
+   bookPage=data.page
+   $('bookStatus').textContent=data.total?'共 '+data.total+' 局 · 每次清零后另起一组，当前为第 '+s.series+' 组。':'暂无记录，完成一局后会自动保存。'
+   $('bookRows').innerHTML=data.rows.map(roundRow).join('')
+   $('bookScroll').scrollTop=0
+   $('bookPage').textContent=bookPage+' / '+data.pages
+   $('bookPrev').disabled=bookPage<=1
+   $('bookNext').disabled=bookPage>=data.pages
+ }catch(e){if(id===bookRequest)$('bookStatus').textContent=e.message}
+}
+function clearStats(){
+ if(pending||!s||$('clearStats').disabled)return
+ if(confirm('要清零三家的累计积分和胜负场次吗？当前牌局和历史对局记录都会保留。'))return send('clear_stats')
+}
+function render(){
+ renderStats()
+ let play=s.stage=='play',hand=s.stage=='hand',bidding=s.stage=='bid',done=!!s.winner
+ let steps=['hand','bid','bottom','play']
+ let i=steps.indexOf(s.stage=='redeal'||s.stage=='role'?'bid':s.stage)
+ $('steps').innerHTML=steps.map((n,j)=>'<span class="'+(j==i?'active':'')+'"><strong>'+(j<i?'✓':j+1)+'</strong>'+texts[n]+'</span>').join('<i></i>')
+ $('review').removeAttribute('src');warn();$('result').innerHTML='';$('controls').innerHTML='';$('bottomPanel').hidden=hand;$('seats').innerHTML='';$('status').textContent=''
+ $('feed').hidden=bidding||done||s.stage=='redeal'
+ $('clock').title='从第一批手牌确认开始计时';tick()
+ drawBox();hint()
+ let html=''
+ if(!hand){
+ $('bottomPanel').innerHTML='<div class="row"><h3>我方'+(play?'剩余':'初始')+'手牌 · '+(play?s.remaining:s.hand).length+' 张</h3></div>'+(play&&!s.remaining.length?'已出完':line(play?s.remaining:s.hand,play))+(s.bottom.length?'<div class="split"></div><div class="row"><h3>地主底牌</h3>'+line(s.bottom)+'</div>':'')
+ if(bidding)$('bottomPanel').innerHTML+='<div class="split"></div><p>叫分时请将 3 张底牌扣在桌上。</p><small>确定地主后，再翻开底牌并移到镜头下。</small>'
+ }
+ if(bidding){bidPanel();return}
+ if(s.stage=='redeal'){$('stepBody').innerHTML='<h2>三家均不叫，请重新发牌</h2><div class="actions">'+btn('重新发牌',"send('reset')",'primary')+'</div>';return}
+ if(s.stage=='role'){$('stepBody').innerHTML='<h2>选择我方身份</h2><div class="actions">'+Object.keys(roles).map(r=>btn(roles[r],"send('role',{role:'"+r+"'})")).join('')+'</div>';return}
+ if(play){
+  let who=s.places[s.turn],seat=keys[key()]
+  $('seats').innerHTML='<div class="split"></div>'+Object.entries(s.places).map(([p,n])=>'<div class="seat"><b>'+(s.turn==p&&!done?'● ':'')+n+'</b>'+roles[p]+'<div class="sp"></div>剩 '+s.counts[p]+' 张</div>').join('')
+  $('bottomPanel').innerHTML+='<div class="split"></div><div class="row"><h3>出牌记录 · '+s.history.length+' 手</h3>'+(s.base?'<small>底分 '+s.base+' 分</small>':'')+'</div><div class="hist">'+s.history.slice().reverse().map((a,j)=>'<p><b>'+(s.history.length-j)+'　'+a.who+'</b>'+(a.cards.join(' ')||'不出')+(a.disputed?' <small>待核对</small>':a.rankOnly?' <small>仅点数</small>':'')+'</p>').join('')+'</div>'
+  if(done){let sc=s.score;$('stepBody').innerHTML='<h2>本局结束 · '+(s.winner=='landlord'?'地主':'农民')+'获胜</h2>'+(sc?'<div class="panel">底分 '+s.base+' 分 · 炸弹 / 火箭 '+sc.bombs+' 次'+(sc.spring?(s.winner==='landlord'?' · 春天':' · 反春'):'')+settlement(sc)+'</div>':'')+'<p class="sub">'+s.history.length+' 次行动，出牌 '+s.actual+' 次，不出 '+(s.history.length-s.actual)+' 次。</p><div class="actions">'+btn('开始新局',"send('reset')",'primary')+'</div>';return}
+  html='<div class="row"><h2>轮到'+who+'出牌</h2><span class="chip">'+seat+'区 · '+roles[s.turn]+'</span></div><p class="sub">请移走该区旧牌。牌身放在框内，牌头和牌尾可以越过上下白线。</p>'
+  if(s.disputed)html+='<p class="warning">有点数记录待核对，出牌建议可能受影响。可在出牌记录中查看或撤回。</p>'
+  if(s.suggestion!==null)html+='<div class="suggest"><div class="row"><b>DouZero 建议</b>'+line(s.suggestion,true)+'</div>'+(s.suggestion.length?btn('已按建议出牌',"send('suggest')",'gold slim'):'')+'</div>'
+ }else html=hand?'<h2>我方手牌 · 17 张</h2><p class="sub">直接识别，可分批确认。确认后进入叫分，请先不要翻底牌。</p>':'<h2>'+spots[s.bids.find(b=>b.points==s.base).seat]+'成为地主 · '+s.base+' 分</h2><p class="sub">请将 3 张底牌翻开放入底牌区，直接识别。确认后自动将底牌加入地主手牌，由地主先出。</p>'
+ $('stepBody').innerHTML=html;showCards()
+}
+
+function showCards(){
+ if(!readable())return
+ let hand=s.stage=='hand',play=s.stage=='play',need=hand?17:play?0:3
+ let old=play?cards.filter(x=>s.used.includes(x)):[]
+ $('result').innerHTML='<div class="panel"><div class="row"><b>'+(manual?'手动修正':receipt?'已识别':'实时识别')+' · '+cards.length+(need?' / '+need:'')+' 张</b><span class="sp"></span>'+btn('修正','editCards()','slim')+btn(manual?'恢复自动':'重扫','resume()','slim')+'</div><div class="cards">'+(cards.length?cards.map(x=>card(x)).join(''):'<div class="empty">'+(mode==='missing'?'未定位出牌区':'请放牌，自动识别中')+'</div>')+'</div></div>'
+ let off=!cards.length||!!need&&cards.length!=need||(!receipt&&!manual)
+ // The buttons survive recognition updates, including a press in progress.
+ if(!$('controls').innerHTML){
+   $('controls').innerHTML='<div class="actions mainActions"><button id="submitCards" class="primary" onclick="send(\'confirm\')">'+(hand?'确认手牌':play?'出牌':'确认底牌')+'</button>'+(play?btn('不出',"send('pass')",'',!s.canpass):'')+'</div>'+
+    (hand?'<div class="actions" id="batchRow"><button id="batchCards" onclick="send(\'batch\')">确认本批，继续扫下一批</button></div>':'')
+ }
+ $('submitCards').disabled=off
+ if(hand){
+   $('batchRow').style.display=cards.length<17?'':'none'
+   $('batchCards').disabled=cards.length<=s.hand.length||(!receipt&&!manual)
+ }
+ if(old.length)warn('已记录过 '+old.map(face).join('、')+'。请先排除旧牌，点「出牌」可核对冲突。',true)
+}
+// Do not let an in-flight response replace the cards between pointerdown
+// and click. Release on a cancelled gesture without committing anything.
+$('controls').onpointerdown=e=>{
+ if(pending||e.button!==0||!e.isPrimary||e.target.tagName!=='BUTTON'||e.target.disabled)return
+ press={id:e.pointerId,rev:s.rev,cards:cards.slice(),receipt:manual?'':receipt}
+ epoch++
+}
+document.addEventListener('pointerup',e=>{
+ const hit=press
+ if(hit&&hit.id===e.pointerId)setTimeout(()=>{if(press===hit)press=null},120)
+},true)
+document.addEventListener('pointercancel',e=>{if(press?.id===e.pointerId)press=null},true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)press=null})
+function editCards(){epoch++;temp=cards.slice();deck();$('edit').showModal()}
+function deck(){$('num').textContent=temp.length+' 张';$('deck').innerHTML=faces.map((x,i)=>'<button class="card '+(x.endsWith('王')?'joker ':'')+(temp.includes(x)?'picked ':'')+('HD'.includes(x.at(-1))||x=='大王'?'red':'')+'" onclick="toggle('+i+')">'+face(x)+'</button>').join('')}
+function toggle(i){let x=faces[i];temp=temp.includes(x)?temp.filter(n=>n!=x):temp.concat(x);deck()}
+function finishEdit(){cards=temp.slice();manual=true;receipt='';$('edit').close();warn();$('status').textContent='自动识别已暂停，提交后恢复';showCards()}
+function resetGame(){if(confirm('结束当前牌局，重新扫描 17 张手牌？累计战绩会保留，未打完的牌局不计分。'))send('reset')}
+function back(){if(confirm('撤回上一步？未确认的结果会清除。'))send('back')}
+function stopApp(){if(confirm('保存进度并关闭摄像头和本地服务？'))send('close')}
+function zoomPhoto(){$('bigPhoto').src=$('review').src;$('zoomCards').innerHTML=zoomList.map((v,i)=>'<div><small>'+(i+1)+'</small> '+card(v)+'</div>').join('');$('zoom').showModal()}
+function invalidate(msg){
+ if(receipt){receipt='';cards=s.stage=='hand'?s.hand.slice():[];$('review').removeAttribute('src');warn();showCards()}
+ $('status').textContent=msg
+}
+function resume(){
+ epoch++;manual=false;warn();cards=s.stage=='hand'?s.hand.slice():[]
+ receipt='';$('review').removeAttribute('src');showCards();$('status').textContent='正在自动识别…'
+}
+async function request(data){
+ const r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json','X-Table':'__KEY__'},body:JSON.stringify({rev:s.rev,...data})})
+ if(r.status==403)throw Error('服务已重启，请刷新页面')
+ const a=await r.json()
+ if(a.error)throw Object.assign(Error(a.error),{code:a.code,faces:a.faces,choices:a.choices,required:a.required})
+ return a
+}
+function offerConflict(snap,op,error){
+ const record=error.code==='record_conflict'
+ suitRetry={snap,op,record,choices:error.choices||[],required:error.required||0,selected:[]}
+ const all=ranks.concat(['小王','大王'])
+ const values=op==='suggest'?s.suggestion:snap.cards.map(x=>x.endsWith('王')?x:x.slice(0,-1)).sort((a,b)=>all.indexOf(a)-all.indexOf(b))
+ $('suitTitle').textContent=record?'点数记录冲突，仍要出牌？':'按点数出这手牌？'
+ $('suitReason').textContent=record?error.message:error.faces.map(face).join('、')+' 与现有记录冲突。这手牌按点数可以出。'
+ $('suitCount').textContent=s.places[s.turn]+'出牌 · '+values.length+' 张'
+ $('suitRanks').innerHTML=line(values,true)
+ $('conflictNote').textContent=record?'确认后会记录本手并标记为待核对。此前记录不变，后续建议可能受影响。':'请核对点数和张数，确认没有扫到旧牌。仅本手忽略花色。'
+ $('acceptConflict').textContent=record?'忽略冲突，仍出牌':'忽略花色，仍出牌'
+ drawReplacements()
+ $('suitDialog').showModal()
+}
+function drawReplacements(){
+ const {required,choices,selected}=suitRetry
+ $('acceptConflict').disabled=selected.length!==required
+ $('replaceCards').innerHTML=required?'<h3>选择要扣除的牌 · '+selected.length+' / '+required+'</h3>'+choices.map((v,i)=>'<button class="card '+(selected.includes(i)?'picked':'')+'" aria-pressed="'+selected.includes(i)+'" onclick="toggleReplacement('+i+')">'+v+'</button>').join(''):''
+}
+function toggleReplacement(i){
+ const t=suitRetry
+ if(t.selected.includes(i))t.selected=t.selected.filter(n=>n!==i)
+ else if(t.selected.length<t.required)t.selected.push(i)
+ drawReplacements()
+}
+function dismissSuit(){
+ suitRetry=null
+ $('suitDialog').close()
+}
+$('suitDialog').oncancel=()=>{suitRetry=null}
+function acceptSuit(){
+ if(!suitRetry||pending||$('acceptConflict').disabled)return
+ const {op,snap,record,selected,choices}=suitRetry
+ dismissSuit()
+ return send(op,record?{acceptRecord:true,replace:selected.map(i=>choices[i])}:{ignoreSuits:true},snap)
+}
+async function readLoop(){
+ if(stopped)return
+ if(!readable()||manual||pending||suitRetry||press||drag||!online||document.hidden||$('edit').open||$('zoom').open||$('roundBook').open)return
+ let version=epoch,rev=s.rev
+
+ if(!receipt&&mode!=='missing')$('status').textContent='正在自动识别…'
+ try{
+  const a=await request({op:'live',box:override})
+  if(version!=epoch||rev!=s.rev||manual||pending||drag||!online||$('edit').open||$('zoom').open||$('roundBook').open||a.busy)return
+  if(mode!==a.mode){mode=a.mode;hint();if(!receipt)showCards()}
+  if(a.waiting){invalidate(a.waiting);return}
+  const unchanged=receipt&&JSON.stringify(zoomList)===JSON.stringify(a.cards)
+  let prev=s.stage=='hand'?s.hand:[]
+  zoomList=a.cards.slice();cards=[...new Set(prev.concat(a.cards))];receipt=a.receipt
+  if(a.cards.length){$('review').src='data:image/jpeg;base64,'+a.image}else $('review').removeAttribute('src')
+  let tips=[]
+  if(prev.length)tips.push('已保留 '+prev.length+' 张，本批新增 '+(cards.length-prev.length)+' 张。')
+  if(a.partial)tips.push('多帧结果有差异，请核对。')
+  if(a.weak.length)tips.push('未计入：'+a.weak.map(face).join(' '))
+  if(a.unsure)tips.push('王的颜色不确定。')
+  if(!unchanged||!submitError)warn(tips.join(' '))
+  if(!unchanged)showCards()
+  $('status').textContent=a.cards.length?'自动识别中 · '+(a.ms/1000).toFixed(2)+' 秒 · 点击图片可放大':'等待放牌 · 空画面不会自动过牌'
+ }catch(e){if(version==epoch&&!manual&&!pending)invalidate(e.message)}
+}
+async function loop(id=loopId){
+ if(stopped||id!==loopId)return
+ try{await readLoop()}catch(e){if(!stopped&&id===loopId)warn('请检查服务连接')}
+ finally{
+   if(!stopped&&id===loopId){
+     const ms=mode==='missing'?180:s?.stage==='play'?60:175
+     setTimeout(()=>loop(id),ms)
+   }
+ }
+}
+async function send(op,extra={},retry=null){
+ if(pending||!s||stopped||suitRetry)return
+ const hit=retry||press
+ press=null
+ const now=Date.now()
+ if(!retry&&op===lastOp&&now-lastClick<300&&['pass','bid','suggest'].includes(op))return
+ const snap=hit||{rev:s.rev,cards:cards.slice(),receipt:manual?'':receipt}
+ if(snap.rev!==s.rev)return
+ if(['confirm','batch'].includes(op)&&(!snap.cards.length||(!manual&&!snap.receipt)))return
+ lastClick=now;lastOp=op;pending=true;epoch++;loopId++
+ warn();document.querySelector('main').classList.add('busy')
+ $('status').textContent=op==='confirm'&&s.stage==='play'?'正在提交已选牌面…':'更新牌局…'
+ if(op==='confirm'){$('submitCards').disabled=true;$('submitCards').textContent='提交中…'}
+ try{
+ const a=await request({op,cards:['batch','confirm','suggest'].includes(op)?snap.cards:[],receipt:snap.receipt,...extra})
+ if(op=='close'){stopped=true;sound.stop();document.body.innerHTML='<main><h2>服务已关闭，牌局进度已保存。</h2></main>';return}
+ if(op==='clear_stats'){
+   // Keep in-progress bid selection and manual corrections. A new camera
+   // receipt is needed because changing statistics advanced the revision.
+   s.rev=a.rev;s.stats=a.stats;s.opponents=a.opponents;s.series=a.series;s.credited=a.credited;renderStats()
+   if(!manual&&readable())invalidate('战绩已清零，正在识别…')
+   else $('status').textContent='战绩已清零'
+   return
+ }
+ sound.event(s,a,op);override=null;mode='';s=a;cards=s.stage=='hand'?s.hand.slice():[];manual=false;receipt='';render()
+ if(op=='batch')warn('已保存本批，请换下一批。')
+ }catch(e){
+   if(!manual&&/过期|更新|变化/.test(e.message))invalidate('重新识别中…')
+   else $('status').textContent=''
+   if(op==='confirm'){
+     $('submitCards').textContent=s.stage==='play'?'出牌':s.stage==='hand'?'确认手牌':'确认底牌'
+     showCards()
+   }
+   if(['confirm','suggest'].includes(op)&&s.stage==='play'&&['suit_conflict','record_conflict'].includes(e.code)&&!retry){
+     offerConflict(snap,op,e)
+   }else warn(e.message,true)
+ }finally{
+   pending=false
+   if(!stopped){document.querySelector('main').classList.remove('busy');loop()}
+ }
+}
+fetch('/state').then(r=>r.json()).then(a=>{s=a;cards=s.stage=='hand'?s.hand.slice():[];render();preview();loop()}).catch(e=>warn('加载失败，请刷新。'+e.message))
+
+/* Local audio only. Decode once; never wait for audio before advancing the turn. */
+const sound=(()=>{
+ let ctx,bus,bed,loopNode,music,ready,seq=0,duckUntil=0
+ const prefs=JSON.parse(localStorage.getItem('table-audio-v1')||'{}')
+ const defaults={voice:true,music:true,volume:22,speech:87}
+ const opts={...defaults,...prefs}
+ const ranks={3:'三',4:'四',5:'五',6:'六',7:'七',8:'八',9:'九',10:'十',J:'勾',Q:'圈',K:'凯',A:'诶',2:'二','小王':'小王','大王':'大王'}
+ function name(a){
+  let n=a.length,c={}
+  if(!n)return '不出'
+  for(let x of a)c[x]=(c[x]||0)+1
+  let counts=Object.values(c),m=Math.max(...counts)
+  if(n===1)return ranks[a[0]]
+  if(n===2&&m===1)return '王炸'
+  if(n===m)return n===4?'炸弹':(n===2?'对':'三个')+ranks[a[0]]
+  if(m===4)return n===6?'四带二':'四带两对'
+  if(m===1)return '顺子'
+  if(m===2)return '连对'
+  if(n===4)return '三带一'
+  if(n===5)return '三带一对'
+  return counts.every(v=>v===3)?'飞机':'飞机带翅膀'
+ }
+ function ui(){
+  $('voiceToggle').textContent=opts.voice?'报牌 · 开':'报牌 · 关'
+  $('musicToggle').textContent=opts.music?'音乐 · 开':'音乐 · 关'
+  $('level').value=opts.volume;$('speakLevel').value=opts.speech
+ }
+ function level(){
+  if(!ctx)return
+  let t=ctx.currentTime,vol=opts.music?opts.volume*.005:0
+  bed.gain.cancelScheduledValues(t)
+  bed.gain.setTargetAtTime(t<duckUntil?vol*.2:vol,t,.035)
+  if(duckUntil>t)bed.gain.setTargetAtTime(vol,duckUntil,.12)
+  bus.gain.setTargetAtTime(opts.voice?opts.speech*.01:0,t,.015)
+ }
+ function update(key,v){
+  if(key==="voice"&&!v)window.speechSynthesis?.cancel();opts[key]=v;localStorage.setItem('table-audio-v1',JSON.stringify(opts));ui();level()
+ }
+ async function start(){
+  if(!ctx){
+   ctx=new AudioContext()
+   bus=ctx.createGain();bed=ctx.createGain()
+   bus.connect(ctx.destination);bed.connect(ctx.destination)
+   bus.gain.value=bed.gain.value=0;level()
+   const get=async url=>ctx.decodeAudioData(await (await fetch('/audio/'+url+'.wav')).arrayBuffer())
+   ready=get('table').then(data=>{
+    music=data
+    loopNode=ctx.createBufferSource();loopNode.buffer=music;loopNode.loop=true
+    loopNode.connect(bed);loopNode.start()
+   })
+  }
+  if(ctx.state==='suspended')await ctx.resume()
+  return ready
+ }
+ function tone(freq,to,when,duration,gain){
+  let osc=ctx.createOscillator(),env=ctx.createGain()
+  osc.frequency.setValueAtTime(freq,when)
+  osc.frequency.exponentialRampToValueAtTime(to,when+duration)
+  env.gain.setValueAtTime(.001,when);env.gain.exponentialRampToValueAtTime(gain,when+.008)
+  env.gain.exponentialRampToValueAtTime(.0001,when+duration)
+  osc.connect(env);env.connect(bus);osc.start(when);osc.stop(when+duration+.01)
+ }
+ async function say(list,who='我方'){
+  const id=++seq
+  if(!opts.voice)return
+  await start()
+  if(seq!==id||!opts.voice)return
+  window.speechSynthesis?.cancel()
+  let t=ctx.currentTime+.02
+  if(list[0]==='不出'){tone(490,290,t,.13,.09)}
+  else if(['王炸','炸弹'].includes(list[0])){tone(195,41,t,.42,.3);tone(760,1340,t,.18,.1)}
+  else{tone(400,105,t,.074,.15);tone(1090,360,t+.025,.053,.05)}
+  const speech=window.speechSynthesis
+  const voices=speech?.getVoices().filter(v=>v.localService&&/^zh/i.test(v.lang))||[]
+  if(!voices.length){$('audioInfo').textContent='未找到本地中文语音，保留提示音。';return}
+  const msg=new SpeechSynthesisUtterance(list.join('，'))
+  msg.voice=voices[who==='下家'&&voices.length>1?1:0]
+  msg.lang=msg.voice.lang;msg.volume=opts.speech/100;msg.rate=1.32
+  msg.pitch=who==='上家'?.93:1.04
+  speech.speak(msg);duckUntil=t+list.length*1.1;level()
+ }
+ function event(before,after,op){
+  if(op==='bid'){
+   let item=after.bids.at(-1),list=[['不叫','一分','两分','三分'][item.points]]
+   if(after.stage==='redeal')list.push('重新发牌')
+   say(list,spots[item.seat]).catch(error)
+  }else if(before.stage==='play'&&['confirm','suggest','pass'].includes(op)){
+   let h=after.history.at(-1),list=[name(h.cards)]
+   if(after.winner)list.push(after.winner==='landlord'?'地主获胜':'农民获胜')
+   say(list,h.who).catch(error)
+  }
+  if(op==='back'||op==='reset'){seq++;window.speechSynthesis?.cancel()}
+ }
+ function error(){if(!stopped)$('audioInfo').textContent='音频未就绪，请刷新后再试'}
+ function toggle(k){update(k,!opts[k]);start().then(()=>{if(k==='voice'&&opts.voice)say(['对三'])}).catch(error)}
+ function bind(){
+  ui()
+  for(let k of ['pointerdown','keydown'])document.addEventListener(k,()=>{if(opts.voice||opts.music)start().catch(error)},{once:true,capture:true})
+  document.addEventListener('visibilitychange',()=>{if(ctx){if(document.hidden)ctx.suspend();else ctx.resume()}})
+ }
+ return {toggle,bind,update,event,name,stop:()=>{seq++;window.speechSynthesis?.cancel();if(ctx)ctx.close()},test:()=>say(['对三','不出']).catch(error)}
+})()
+sound.bind()
+
+</script></html>

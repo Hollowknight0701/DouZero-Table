@@ -1,0 +1,9 @@
+# Windows x64, CPython 3.12. Exact versions for the release are in requirements-lock.txt.
+numpy>=2.0,<3
+opencv-python>=4.10,<6
+pillow>=10
+cv2-enumerate-cameras>=1.2,<2
+torch>=2.6,<3
+torchvision>=0.21,<1
+ultralytics>=8.4,<9
+psutil>=6
